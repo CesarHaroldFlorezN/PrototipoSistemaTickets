@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SGT — Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body>
+  <!-- ===================== VISTA: DASHBOARD ===================== -->
+  <section id="view-tickets" class="view">
+    <aside class="sidebar">
+      <div class="brand-mini">SGT</div>
+      <nav class="menu">
+        <a class="item active" href="dashboard.html">
+          <span class="material-icons ico">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="item" href="tickets.html">
+          <span class="material-icons ico">assignment</span>
+          <span>Tickets asignados</span>
+        </a>
+        <a class="item" href="monitoreo.html" data-nav="monitor">
+          <span class="material-icons ico">monitor</span>
+          <span>Monitoreo de tickets</span>
+        </a>
+      </nav>
+    </aside>
+
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" aria-label="Menú">
+        <span class="material-icons">menu</span>
+      </button>
+
+      <div class="spacer"></div>
+
+      <button class="icon-btn" id="btnNotificacion" aria-label="Notificaciones">
+        <span class="material-icons">notifications</span>
+      </button>
+
+      <div class="user">
+        <span class="name">Hola, Juan R</span>
+        <img class="avatar" src="../assets/images/img_retrato_de_un_a.png" alt="Usuario" />
+        <button class="icon-btn" id="btnLogout" title="Cerrar sesión">
+          <span class="material-icons">logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="dashboard-container">
+        <h1 class="dashboard-title">Dashboard de tickets</h1>
+        
+        <!-- Filtros -->
+        <div class="dashboard-filters">
+          <div class="filter-group filter-group-date">
+            <label>Fecha desde</label>
+            <input type="date" id="filter-fecha-desde">
+          </div>
+          <div class="filter-group filter-group-date">
+            <label>Fecha hasta</label>
+            <input type="date" id="filter-fecha-hasta">
+          </div>
+          <div class="filter-group">
+            <label>Estado</label>
+            <select id="filter-estado">
+              <option value="">Seleccione</option>
+              <option value="por-cerrar">Por cerrar</option>
+              <option value="rechazados">Rechazados</option>
+              <option value="cerrados">Cerrados</option>
+              <option value="eliminados">Eliminados</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Usuario</label>
+            <select id="filter-usuario">
+              <option value="">Seleccione</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cards de indicadores -->
+        <div class="dashboard-cards">
+          <div class="dash-card card-por-cerrar">
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-label">Tickets por cerrar</div>
+                <div class="card-number" id="card-por-cerrar">0</div>
+              </div>
+              <div class="card-icon">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="rgba(250,175,47,0.2)" stroke="rgba(250,175,47,0.4)" stroke-width="2"/>
+                  <path d="M50 30 L50 50 L65 50" stroke="#FAAF2F" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <circle cx="50" cy="50" r="3" fill="#FAAF2F"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card card-rechazados">
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-label">Tickets rechazados</div>
+                <div class="card-number" id="card-rechazados">0</div>
+              </div>
+              <div class="card-icon">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="rgba(143,85,201,0.2)" stroke="rgba(143,85,201,0.4)" stroke-width="2"/>
+                  <path d="M35 35 L65 65 M65 35 L35 65" stroke="#8F55C9" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card card-cerrados">
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-label">Tickets cerrados</div>
+                <div class="card-number" id="card-cerrados">0</div>
+              </div>
+              <div class="card-icon">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="rgba(63,136,239,0.2)" stroke="rgba(63,136,239,0.4)" stroke-width="2"/>
+                  <path d="M35 50 L45 60 L65 40" stroke="#3F88EF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card card-eliminados">
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-label">Tickets eliminados</div>
+                <div class="card-number" id="card-eliminados">0</div>
+              </div>
+              <div class="card-icon">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="rgba(224,56,56,0.2)" stroke="rgba(224,56,56,0.4)" stroke-width="2"/>
+                  <path d="M40 35 L60 35 M45 35 L45 30 L55 30 L55 35 M42 40 L42 65 L58 65 L58 40" stroke="#E03838" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="dashboard-charts">
+          <div class="chart-container chart-bar">
+            <h3>Tickets resueltos vs pendientes</h3>
+            <canvas id="barChart"></canvas>
+          </div>
+          
+          <div class="chart-container chart-doughnut">
+            <h3>Estados de los tickets</h3>
+            <canvas id="doughnutChart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Models -->
+  <script src="../scripts/models/Ticket.js"></script>
+  <!-- Services -->
+  <script src="../scripts/services/StorageService.js"></script>
+  <script src="../scripts/services/TicketService.js"></script>
+  <!-- Page specific -->
+  <script src="../scripts/dashboard.js"></script>
+  <script src="../scripts/notification-modal.js"></script>
+</body>
+</html>

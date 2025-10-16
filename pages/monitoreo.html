@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SGT — Monitoreo de Tickets</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/styles.css">
+</head>
+<body>
+  <!-- ===================== VISTA: MONITOREO ===================== -->
+  <section id="view-tickets" class="view">
+    <aside class="sidebar">
+      <div class="brand-mini">SGT</div>
+      <nav class="menu">
+        <a class="item" href="dashboard.html">
+          <span class="material-icons ico">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="item" href="tickets.html" data-nav="tickets">
+          <span class="material-icons ico">assignment</span>
+          <span>Tickets asignados</span>
+        </a>
+        <a class="item active" href="#" data-nav="monitor">
+          <span class="material-icons ico">monitor</span>
+          <span>Monitoreo de tickets</span>
+        </a>
+      </nav>
+    </aside>
+
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" aria-label="Menú">
+        <span class="material-icons">menu</span>
+      </button>
+
+      <div class="spacer"></div>
+
+      <button class="icon-btn" id="btnNotificacion" aria-label="Notificaciones">
+        <span class="material-icons">notifications</span>
+      </button>
+
+      <div class="user">
+        <span class="name">Hola, Juan R</span>
+        <img class="avatar" src="../assets/images/img_retrato_de_un_a.png" alt="Usuario" />
+        <button class="icon-btn" id="btnLogout" title="Cerrar sesión">
+          <span class="material-icons">logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel">
+        <header class="panel-head">
+          <h1>Monitoreo de tickets</h1>
+          <div class="panel-actions">
+            <div class="search">
+              <span class="material-icons">search</span>
+              <input id="q" type="search" placeholder="Buscar" />
+            </div>
+            <button class="btn-ui btn-primary-ui" id="btnNuevoTicket">
+              <span class="material-icons">add</span>
+              Nuevo ticket
+            </button>
+          </div>
+        </header>
+
+        <div class="chips">
+          <button class="chip chip-active" data-status="por-cerrar">Tickets por cerrar <span class="badge">0</span></button>
+          <button class="chip chip-outline" data-status="rechazados">Tickets rechazados <span class="badge">0</span></button>
+          <button class="chip chip-outline" data-status="cerrados">Tickets cerrados <span class="badge">0</span></button>
+          <button class="chip chip-outline" data-status="eliminados">Tickets eliminados <span class="badge">0</span></button>
+        </div>
+
+        <!-- 1) Filtro solicitado: Usuario responsable -->
+        <div id="monitor-filter" aria-label="Filtro usuario responsable">
+          <label>Usuario responsable</label>
+          <div class="row">
+            <input id="qMonitor" type="search" placeholder="Escribe" />
+            <button id="btnSearchMonitor">Buscar</button>
+          </div>
+        </div>
+
+        <!-- 2) Tabla con headers solicitados -->
+        <div class="table layout-monitor" id="table">
+          <div class="thead" id="thead">
+            <div>Nro. del ticket</div>
+            <div>Código del ticket</div>
+            <div>Usuario</div>
+            <div>Asunto</div>
+            <div>Estado</div>
+            <div class="th-actions">Acciones</div>
+          </div>
+
+          <div id="rows">
+            <!-- Template de fila con nuevo botón de reasignar -->
+            <article class="row" data-status="por-cerrar">
+              <div class="nro">001</div>
+              <div class="codigo">TK-001</div>
+              <div class="usuario">Juan Perez</div>
+              <div class="asunto">Problema con impresora</div>
+              <div class="state">
+                <span class="state-badge">Por cerrar</span>
+              </div>
+              <div class="actions">
+                <button class="icon-btn btn-reassign" title="Reasignar" data-id="1">
+                  <span class="material-icons">person</span>
+                </button>
+                <button class="icon-btn btn-view" title="Ver" data-id="1">
+                  <span class="material-icons">visibility</span>
+                </button>
+                <button class="icon-btn btn-historial" title="Historial" data-id="1">
+                  <span class="material-icons">history</span>
+                </button>
+                <button class="icon-btn btn-edit" title="Inactivar" data-id="1">
+                  <span class="material-icons">block</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Card layout for mobile -->
+        <div id="cards" class="hidden">
+          <div class="card" data-status="por-cerrar">
+            <div class="card-header">
+              <span class="card-nro">001</span>
+              <span class="card-status state-badge">Por cerrar</span>
+            </div>
+            <div class="card-body">
+              <p><strong>Código:</strong> TK-001</p>
+              <p><strong>Usuario:</strong> Juan Perez</p>
+              <p><strong>Asunto:</strong> Problema con impresora</p>
+            </div>
+            <div class="card-actions">
+              <button class="icon-btn btn-reassign" title="Reasignar" data-id="1">
+                <span class="material-icons">person</span>
+              </button>
+              <button class="icon-btn btn-view" title="Ver" data-id="1">
+                <span class="material-icons">visibility</span>
+              </button>
+              <button class="icon-btn btn-historial" title="Historial" data-id="1">
+                <span class="material-icons">history</span>
+              </button>
+              <button class="icon-btn btn-edit" title="Inactivar" data-id="1">
+                <span class="material-icons">block</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="panel-foot">
+          <div class="pager">
+            <button class="pager-btn" aria-label="Anterior">‹</button>
+            <span class="page current">1</span>
+            <button class="pager-btn" aria-label="Siguiente">›</button>
+            <span class="of">/</span><span>15</span>
+          </div>
+          <div class="per-page">
+            <span>Elementos por página</span>
+            <select>
+              <option>5</option>
+              <option selected>10</option>
+              <option>20</option>
+            </select>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </section>
+
+  <!-- Modal Reasignar ticket actualizado -->
+  <div id="reassignModal" class="modal hidden" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reassign-title" style="width: min(400px, 96vw);">
+      <header class="dialog-head">
+        <h2 id="reassign-title">Reasignar ticket</h2>
+        <button id="reassign-close-x" class="icon-btn" aria-label="Cerrar">
+          <span class="material-icons">close</span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <p>Seleccione un técnico de soporte para asignar el ticket.</p>
+        
+        <div class="form-field" style="margin-top:16px;">
+          <label for="reassign-select">Técnico de soporte</label>
+          <select id="reassign-select" name="tecnico" required>
+            <option value="">Seleccionar</option>
+            <option value="Técnico 1">Técnico 1</option>
+            <option value="Técnico 2">Técnico 2</option>
+            <option value="Técnico 3">Técnico 3</option>
+          </select>
+        </div>
+
+        <div class="dialog-actions" style="margin-top:20px;">
+          <button id="reassign-confirm" class="btn-ui" style="background:#1B368C; color:#fff;">
+            Reasignar
+          </button>
+          <button id="reassign-cancel" class="btn-ui" style="background:#7D8BB7; color:#fff;">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: NUEVO TICKET ===================== -->
+  <div id="newTicketModal" class="modal hidden" aria-hidden="true">
+    <div class="dialog dialog-new" role="dialog" aria-modal="true" aria-labelledby="new-title">
+      <header class="dialog-head">
+        <h2 id="new-title">Nuevo ticket</h2>
+        <button id="new-close-x" class="icon-btn" aria-label="Cerrar">
+          <span class="material-icons">close</span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <form id="newTicketForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="new-area">Área</label>
+              <input type="text" id="new-area" name="area" placeholder="Escribe" required>
+            </div>
+            <div class="form-field">
+              <label for="new-servicio">Servicio</label>
+              <input type="text" id="new-servicio" name="servicio" placeholder="Escribe" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="new-tipo-servicio">Tipo de servicio</label>
+              <input type="text" id="new-tipo-servicio" name="tipoServicio" placeholder="Escribe" required>
+            </div>
+            <div class="form-field">
+              <label for="new-requerimiento">Requerimiento</label>
+              <input type="text" id="new-requerimiento" name="requerimiento" placeholder="Escribe" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="new-prioridad">Prioridad</label>
+              <select id="new-prioridad" name="prioridad" required>
+                <option value="">Seleccionar</option>
+                <option value="baja">Baja</option>
+                <option value="media">Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="new-documento">Cargar documento</label>
+              <div class="file-upload">
+                <input type="file" id="new-documento" name="documento" accept=".pdf,.doc,.docx,.jpg,.png">
+                <label for="new-documento" class="file-label">
+                  <span class="material-icons">description</span>
+                  <span id="file-name">Selecciona documento</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="new-descripcion">Descripción</label>
+            <div id="editor-container"></div>
+          </div>
+
+          <div class="dialog-actions">
+            <button type="submit" class="btn-ui btn-primary-ui">Guardar</button>
+            <button type="button" id="new-cancel" class="btn-ui btn-secondary-ui">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: HISTORIAL DE TICKET ===================== -->
+  <div id="historialModal" class="modal hidden" aria-hidden="true">
+    <div class="dialog dialog-historial" role="dialog" aria-modal="true" aria-labelledby="hist-title">
+      <header class="dialog-head">
+        <h2 id="hist-title">Historial del ticket</h2>
+        <button id="hist-close-x" class="icon-btn" aria-label="Cerrar">
+          <span class="material-icons">close</span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <div id="timeline-container" class="timeline">
+          <!-- Se llenará dinámicamente -->
+        </div>
+
+        <div class="dialog-actions" style="justify-content: center;">
+          <button id="hist-close" class="btn-ui btn-primary-ui">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: DETALLE DE ATENCIÓN ===================== -->
+  <div id="ticketModal" class="modal hidden" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="md-title">
+      <header class="dialog-head">
+        <h2 id="md-title">Detalle del ticket</h2>
+        <button id="md-close-x" class="icon-btn" aria-label="Cerrar">
+          <span class="material-icons">close</span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <div class="detail-grid">
+          <div class="cell">
+            <div class="k">Área</div><div class="v" id="md-area">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Fecha</div><div class="v" id="md-fecha">—</div>
+          </div>
+
+          <div class="cell">
+            <div class="k">Tipo de servicio</div><div class="v" id="md-tipo">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Asignado por</div><div class="v" id="md-asignado-por">—</div>
+          </div>
+
+          <div class="cell">
+            <div class="k">Servicio</div><div class="v" id="md-servicio">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Estado</div><div class="v" id="md-estado">—</div>
+          </div>
+
+          <div class="cell">
+            <div class="k">Requerimiento</div><div class="v" id="md-requerimiento">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Usuario</div><div class="v" id="md-usuario">—</div>
+          </div>
+
+          <div class="cell">
+            <div class="k">Prioridad</div><div class="v" id="md-prioridad">—</div>
+          </div>
+        </div>
+
+        <div class="desc">
+          <div class="k">Descripción</div>
+          <p id="md-descripcion">—</p>
+        </div>
+
+        <div class="dialog-actions dialog-actions-center">
+          <button id="md-descargar" class="btn-ui btn-outline-ui">
+            <span class="material-icons">download</span>
+            Descargar documento
+          </button>
+          <!-- <button id="md-cerrar-ticket" class="btn-ui" style="background:var(--st-cerrados); color:#fff; display:none;">
+            <span class="material-icons">check_circle</span>
+            Cerrar ticket
+          </button>
+          <button id="md-rechazar-ticket" class="btn-ui" style="background:var(--st-rechazados); color:#fff; display:none;">
+            <span class="material-icons">cancel</span>
+            Rechazar ticket
+          </button>
+          <button id="md-eliminar-ticket" class="btn-ui" style="background:var(--st-eliminados); color:#fff; display:none;">
+            <span class="material-icons">delete</span>
+            Eliminar ticket
+          </button> -->
+          <button id="md-close" class="btn-ui btn-primary-ui">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: CONFIRMACIÓN DE TICKET ===================== -->
+  <div id="confirmacionModal" class="modal hidden" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <header class="dialog-head">
+        <h2 id="confirm-title">Confirmación o anulación de ticket resuelto</h2>
+        <button id="confirm-close-x" class="icon-btn" aria-label="Cerrar">
+          <span class="material-icons">close</span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <p style="margin-bottom: 24px; color: var(--text-muted-2);">
+          Confirmar o anular la finalización de los tickets, para asegurar que el requerimiento haya sido atendido correctamente.
+        </p>
+
+        <!-- Sección del requerimiento original -->
+        <h3 style="font-size: 16px; font-weight: 600; color: var(--text-strong); margin-bottom: 16px;">
+          Detalles del requerimiento
+        </h3>
+
+        <div class="detail-grid">
+          <div class="cell">
+            <div class="k">Área</div><div class="v" id="cf-area">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Fecha</div><div class="v" id="cf-fecha">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Tipo de servicio</div><div class="v" id="cf-tipo">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Asignado por</div><div class="v" id="cf-asignado-por">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Servicio</div><div class="v" id="cf-servicio">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Estado</div><div class="v" id="cf-estado">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Requerimiento</div><div class="v" id="cf-requerimiento">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Usuario</div><div class="v" id="cf-usuario">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Prioridad</div><div class="v" id="cf-prioridad">—</div>
+          </div>
+        </div>
+
+        <div class="desc">
+          <div class="k">Descripción del problema</div>
+          <p id="cf-descripcion">—</p>
+        </div>
+
+        <!-- Nueva sección para el detalle de atención -->
+        <div style="margin-top: 32px;">
+          <h3 style="font-size: 16px; font-weight: 600; color: var(--text-strong); margin-bottom: 16px;">
+            Detalle de atención
+          </h3>
+          
+            <div id="cf-atencion-descripcion" style="color: var(--text-body); line-height: 1.5;">—</div>
+              <div class="dialog-actions dialog-actions-center">
+          <button id="cf-descargar" class="btn-ui btn-outline-ui">
+            <span class="material-icons">download</span>
+            Descargar documento
+          </button>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="dialog-actions dialog-actions-center">
+          <button id="cf-aceptar" class="btn-ui" style="background:#1B368C; color:#fff;">
+            <span class="material-icons">check_circle</span>
+            Aceptar Solución
+          </button>
+          <button id="cf-anular" class="btn-ui" style="background:#D75252; color:#fff;">
+            <span class="material-icons">cancel</span>
+            Anular
+          </button>
+          <button id="cf-cancelar" class="btn-ui" style="background:#7D8BB7; color:#fff;">
+            <span class="material-icons">close</span>
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <!-- Models -->
+  <script src="../scripts/models/Ticket.js"></script>
+  <!-- Services -->
+  <script src="../scripts/services/StorageService.js"></script>
+  <script src="../scripts/services/TicketService.js"></script>
+  <!-- Shared modules -->
+  <script src="../scripts/shared/modal-manager.js"></script>
+  <script src="../scripts/shared/ui-helpers.js"></script>
+  <!-- Page specific -->
+  <script src="../scripts/monitoreo.js"></script>
+  <script src="../scripts/notification-modal.js"></script>
+</body>
+</html>
